@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drew Thomas · AI, in person</title>
+  <meta name="description" content="One to one help for business owners and leaders in Leeds who want to get far more out of AI. A monthly, in person relationship." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #F8F8F6;
+      --ink: #1A1A1A;
+      --mid: #5A5A58;
+      --faint: #D4D4D0;
+      --hint: #8A8A86;
+    }
+
+    html {
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0 1.5rem;
+    }
+
+    /* Layout */
+
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 5rem 0 4rem;
+      flex: 1;
+    }
+
+    footer {
+      max-width: 560px;
+      margin: 0 auto;
+      width: 100%;
+      padding-bottom: 3rem;
+      color: var(--mid);
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* Header */
+
+    .name {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .tagline {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 0.6rem;
+    }
+
+    /* The one quiet rule */
+    .rule {
+      border: none;
+      border-top: 1px solid var(--faint);
+      margin: 2.5rem 0;
+    }
+
+    /* Body copy */
+
+    .intro {
+      font-size: 1.0625rem;
+      color: var(--ink);
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+
+    .detail {
+      font-size: 0.9375rem;
+      color: var(--mid);
+      margin-bottom: 2.75rem;
+      max-width: 480px;
+    }
+
+    .detail p + p {
+      margin-top: 0.75rem;
+    }
+
+    /* Contact form */
+
+    .form-heading {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 0.75rem;
+    }
+
+    .form-note {
+      font-size: 0.9375rem;
+      color: var(--mid);
+      max-width: 480px;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      margin-bottom: 1rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* Honeypot for bots, never shown */
+    .trap {
+      position: absolute;
+      left: -9999px;
+    }
+
+    input, textarea {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--faint);
+      padding: 0.5rem 0;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--hint);
+    }
+
+    input:focus, textarea:focus {
+      border-bottom-color: var(--ink);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 90px;
+    }
+
+    button[type="submit"] {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--ink);
+      border: none;
+      padding: 0.875rem 2rem;
+      cursor: pointer;
+      margin-top: 1.25rem;
+      transition: opacity 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      opacity: 0.75;
+    }
+
+    button[type="submit"]:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .form-status {
+      font-size: 0.875rem;
+      color: var(--mid);
+      margin-top: 1rem;
+      min-height: 1.4em;
+    }
+
+    .form-status.success {
+      color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+
+    @media (max-width: 480px) {
+      main { padding: 3.5rem 0 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+
+    <h1 class="name">Drew Thomas</h1>
+    <p class="tagline">AI, in person</p>
+
+    <hr class="rule" />
+
+    <p class="intro">
+      Nearly everyone is using AI now. Very few are using it for much more than quick answers and tidier emails.
+    </p>
+
+    <div class="detail">
+      <p>
+        The real opportunity is a lot bigger than that, and it mostly comes down to how you work with it. Which tools to use for what, how to set up a conversation so it understands what you're actually trying to do, and when to slow it down and make it think. Get that right and it stops being a handy assistant and starts changing what one person can get done.
+      </p>
+      <p>
+        I work one to one with business owners and leaders in Leeds who want to do more with the time they've got. We start from where you are and build around your real work, not a generic course.
+      </p>
+      <p>
+        It's a monthly relationship, not a one-off session. We meet in person each month and you can reach me in between when something comes up. Things move fast, so it helps to have someone alongside you who keeps up with it.
+      </p>
+      <p>
+        I only take on a few people at a time. If that sounds useful, send me a message below.
+      </p>
+    </div>
+
+    <p class="form-heading">Get in touch</p>
+    <p class="form-note">Leave your details and a line about what you'd like to get out of it. I'll reply personally.</p>
+
+    <form id="contact-form" action="https://formspree.io/f/mrpkyygd" method="POST">
+      <div class="form-row">
+        <label class="visually-hidden" for="name">Your name</label>
+        <input id="name" type="text" name="name" placeholder="Your name" required autocomplete="name" />
+
+        <label class="visually-hidden" for="email">Email address</label>
+        <input id="email" type="email" name="email" placeholder="Email address" required autocomplete="email" />
+
+        <label class="visually-hidden" for="message">Your message</label>
+        <textarea id="message" name="message" placeholder="What would you like to get out of AI?" required></textarea>
+
+        <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      </div>
+      <button type="submit" id="submit-btn">Send</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+  </main>
+
+  <footer>
+    Leeds ·
+  </footer>
+
+  <script>
+    // Works without JavaScript too: the form posts straight to Formspree.
+    // With JavaScript, it sends in the background and shows a message in place.
+    (function () {
+      var form = document.getElementById('contact-form');
+      var btn = document.getElementById('submit-btn');
+      var status = document.getElementById('form-status');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        status.className = 'form-status';
+        status.textContent = '';
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        }).then(function (res) {
+          if (!res.ok) { throw new Error('Bad response'); }
+          form.reset();
+          btn.textContent = 'Sent';
+          status.className = 'form-status success';
+          status.textContent = "Thanks, that's with me. I'll be in touch soon.";
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Send';
+          status.textContent = "That didn't go through. Please try again in a moment.";
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
